@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" role="img" aria-label="Abstrakte Aufnahme einer dunklen Fahrzeugkarosserie mit Lichtkante">
+  <title>Karosserie-Detail</title>
+
+  <defs>
+    <!-- Grundlack: tiefes Anthrazit mit leichtem Blaustich in den Tiefen -->
+    <linearGradient id="lack" x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0" stop-color="#1c1d22" />
+      <stop offset="0.42" stop-color="#111216" />
+      <stop offset="1" stop-color="#08080a" />
+    </linearGradient>
+
+    <!-- Obere Reflexion: der Himmel, der sich auf der Schulterlinie spiegelt -->
+    <linearGradient id="himmel" x1="0" y1="0" x2="0.2" y2="1">
+      <stop offset="0" stop-color="#8d97a8" stop-opacity="0.55" />
+      <stop offset="0.5" stop-color="#454b57" stop-opacity="0.22" />
+      <stop offset="1" stop-color="#0d0e11" stop-opacity="0" />
+    </linearGradient>
+
+    <!-- Harte Lichtkante entlang der Sicke -->
+    <linearGradient id="kante" x1="0" y1="0" x2="1" y2="0.15">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0" />
+      <stop offset="0.22" stop-color="#ffffff" stop-opacity="0.85" />
+      <stop offset="0.55" stop-color="#dfe4ec" stop-opacity="0.95" />
+      <stop offset="0.84" stop-color="#ffffff" stop-opacity="0.35" />
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0" />
+    </linearGradient>
+
+    <!-- Warme Streiflicht-Reflexion, der Akzent der Marke -->
+    <linearGradient id="akzent" x1="0" y1="0" x2="1" y2="0.4">
+      <stop offset="0" stop-color="#ff4a1c" stop-opacity="0" />
+      <stop offset="0.35" stop-color="#ff5f2e" stop-opacity="0.9" />
+      <stop offset="0.7" stop-color="#ff8a4a" stop-opacity="0.5" />
+      <stop offset="1" stop-color="#ff4a1c" stop-opacity="0" />
+    </linearGradient>
+
+    <!-- Unterer Bereich: Asphaltreflexion -->
+    <linearGradient id="boden" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#000000" stop-opacity="0" />
+      <stop offset="1" stop-color="#000000" stop-opacity="0.85" />
+    </linearGradient>
+
+    <radialGradient id="glanzpunkt" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.75" />
+      <stop offset="0.45" stop-color="#c8d0dc" stop-opacity="0.18" />
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0" />
+    </radialGradient>
+
+    <radialGradient id="vignette" cx="0.5" cy="0.45" r="0.78">
+      <stop offset="0.45" stop-color="#000000" stop-opacity="0" />
+      <stop offset="1" stop-color="#000000" stop-opacity="0.72" />
+    </radialGradient>
+
+    <!-- Metallic-Flake: feine Körnung, die den Lack lebendig macht -->
+    <filter id="flake" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" seed="7" result="n" />
+      <feColorMatrix in="n" type="saturate" values="0" />
+    </filter>
+
+    <filter id="weich" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="26" />
+    </filter>
+
+    <filter id="sehrWeich" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="58" />
+    </filter>
+
+    <filter id="kanteWeich" x="-20%" y="-40%" width="140%" height="180%">
+      <feGaussianBlur stdDeviation="2.4" />
+    </filter>
+
+    <!-- Die Karosserieform selbst: Kotflügel, der nach rechts in die Tür läuft -->
+    <clipPath id="karosserie">
+      <path d="M0,258 C 250,150 620,112 980,168 C 1245,209 1440,300 1600,404 L1600,1000 L0,1000 Z" />
+    </clipPath>
+  </defs>
+
+  <!-- Hintergrund / Umgebung -->
+  <rect width="1600" height="1000" fill="#0a0a0c" />
+  <ellipse cx="1180" cy="120" rx="620" ry="230" fill="#2a2f3a" opacity="0.5" filter="url(#sehrWeich)" />
+  <ellipse cx="240" cy="60" rx="380" ry="150" fill="#1a1d25" opacity="0.7" filter="url(#sehrWeich)" />
+
+  <!-- Karosserie -->
+  <g clip-path="url(#karosserie)">
+    <rect width="1600" height="1000" fill="url(#lack)" />
+
+    <!-- Himmelsspiegelung direkt unter der Schulterlinie -->
+    <path d="M0,258 C 250,150 620,112 980,168 C 1245,209 1440,300 1600,404 L1600,620 C 1400,470 1160,372 900,330 C 560,276 240,318 0,430 Z" fill="url(#himmel)" />
+
+    <!-- Zweite, tiefere Sicke -->
+    <path d="M0,640 C 300,540 700,516 1040,570 C 1320,614 1480,690 1600,760 L1600,830 C 1430,742 1250,678 1010,640 C 690,590 300,614 0,712 Z" fill="#20222a" opacity="0.55" filter="url(#kanteWeich)" />
+
+    <!-- Warme Reflexion einer Lichtquelle im Lack -->
+    <path d="M0,700 C 320,596 720,572 1060,628 C 1330,672 1490,742 1600,806" fill="none" stroke="url(#akzent)" stroke-width="7" filter="url(#kanteWeich)" />
+    <path d="M0,700 C 320,596 720,572 1060,628 C 1330,672 1490,742 1600,806" fill="none" stroke="url(#akzent)" stroke-width="30" opacity="0.28" filter="url(#weich)" />
+
+    <!-- Glanzpunkt auf der Wölbung -->
+    <ellipse cx="1010" cy="392" rx="430" ry="132" fill="url(#glanzpunkt)" transform="rotate(-8 1010 392)" filter="url(#weich)" />
+
+    <!-- Abdunklung zum unteren Rand -->
+    <rect y="560" width="1600" height="440" fill="url(#boden)" />
+
+    <!-- Metallic-Körnung -->
+    <rect width="1600" height="1000" filter="url(#flake)" opacity="0.055" style="mix-blend-mode:screen" />
+  </g>
+
+  <!-- Die scharfe Lichtkante auf der Schulterlinie -->
+  <path d="M0,258 C 250,150 620,112 980,168 C 1245,209 1440,300 1600,404" fill="none" stroke="url(#kante)" stroke-width="2.6" />
+  <path d="M0,258 C 250,150 620,112 980,168 C 1245,209 1440,300 1600,404" fill="none" stroke="url(#kante)" stroke-width="16" opacity="0.3" filter="url(#kanteWeich)" />
+
+  <rect width="1600" height="1000" fill="url(#vignette)" />
+</svg>

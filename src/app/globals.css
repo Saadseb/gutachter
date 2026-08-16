@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+@theme {
+  /* Dunkle Basis. Kein reines Schwarz — Anthrazit wirkt hochwertiger und
+     lässt Kanten und Linien überhaupt erst sichtbar werden. */
+  --color-void: #08080a;
+  --color-carbon: #0e0e11;
+  --color-panel: #141418;
+  --color-line: #232329;
+  --color-line-strong: #34343d;
+  --color-mute: #8a8a94;
+  --color-chalk: #f4f4f5;
+  --color-chrome: #c7ccd4;
+
+  /* Ein einziger Akzent. Sparsam eingesetzt, sonst verliert er seine Wirkung. */
+  --color-signal: #ff4a1c;
+  --color-signal-dim: #a32e10;
+
+  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, Consolas, monospace;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html {
+    background-color: var(--color-void);
+    color-scheme: dark;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--color-void);
+    color: var(--color-mute);
+    font-family: var(--font-sans);
+  }
+
+  ::selection {
+    background-color: var(--color-signal);
+    color: #fff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-signal);
+    outline-offset: 3px;
+  }
+
+  /* Der Hero pinnt per ScrollTrigger. Natives Smooth-Scrolling würde mit
+     scrub konkurrieren und die Kacheln nachziehen lassen. */
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+@utility label {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-mute);
+}
+
+/* Feines Korn über der ganzen Seite — nimmt den Verläufen das Digitale. */
+@utility grain-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  opacity: 0.028;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
